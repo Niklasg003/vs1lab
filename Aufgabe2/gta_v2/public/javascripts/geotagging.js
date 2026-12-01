@@ -156,11 +156,10 @@ function updateLocation() {
         mapManager.initMap(helper.latitude, helper.longitude);
         mapManager.updateMarkers(helper.latitude, helper.longitude);
 
-        const img = document.getElementById("map");
-        img.getElementById("mapView").remove();
-        img.getElementsByTagName("span").remove();
+        document.getElementById("mapView").remove();
+        document.querySelector("#map span").remove();
     });
 }
 
 // Wait for the page to fully load its DOM content, then call updateLocation
-document.addEventListener("DOMContentLoaded", updateLocation());
+document.addEventListener("DOMContentLoaded", updateLocation);
