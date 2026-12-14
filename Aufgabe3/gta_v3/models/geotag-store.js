@@ -48,9 +48,10 @@ class InMemoryGeoTagStore{
     }
 
     searchNearbyGeoTags(location, radius, keyword) {
+        const lowerKeyword = keyword.toLowerCase();
         return this.getNearbyGeoTags(location, radius).filter(tag => {
-            const lowerKeyword = keyword.toLowerCase();
-            return tag.name.toLowerCase().includes(lowerKeyword);
+            return tag.name.toLowerCase().includes(lowerKeyword) ||
+                    tag.hashtag.toLowerCase().includes(lowerKeyword); 
         });
     }
     
