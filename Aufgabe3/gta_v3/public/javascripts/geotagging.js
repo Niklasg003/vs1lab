@@ -71,7 +71,8 @@ function updatePage(latitude, longitude) {
     const mapManager = new MapManager();
 
     mapManager.initMap(latitude, longitude);
-    mapManager.updateMarkers(latitude, longitude);
+    const taglist_json = document.getElementById("map").getAttribute("data-tags");
+    mapManager.updateMarkers(latitude, longitude, JSON.parse(taglist_json));
 
     document.getElementById("mapView").remove();
     document.querySelector("#map span").remove();
