@@ -36,7 +36,7 @@ const GeoTagExamples = require('../models/geotag-examples');
 const geotagStore = new GeoTagStore();
 GeoTagExamples.tagList.forEach(tag => {geotagStore.addGeoTag(new GeoTag(tag[0], tag[1], tag[2], tag[3]));});
 
-const SEARCH_RADIUS_KM = 10;
+const SEARCH_RADIUS_KM = 100;
 
 /**
  * Route '/' for HTTP 'GET' requests.
